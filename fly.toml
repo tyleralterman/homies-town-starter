@@ -1,0 +1,33 @@
+# Settings for hosting your town on Fly.io. The steps are in Make your own town.md.
+# Your app's name goes in the command, not here, so this file can stay as it is.
+primary_region = "iad"
+kill_signal = "SIGTERM"
+kill_timeout = 10
+swap_size_mb = 512
+
+[deploy]
+strategy = "immediate"
+
+[http_service]
+internal_port = 8080
+force_https = true
+auto_stop_machines = "off"
+min_machines_running = 1
+
+[[http_service.checks]]
+method = "GET"
+path = "/robots.txt"
+interval = "30s"
+timeout = "5s"
+grace_period = "60s"
+
+[[vm]]
+size = "shared-cpu-1x"
+memory = "512mb"
+
+# One town, one disk. Never run two copies at once: they would not share what is saved.
+[mounts]
+source = "town"
+destination = "/data"
+initial_size = "1gb"
+snapshot_retention = 14

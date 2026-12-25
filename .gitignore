@@ -1,0 +1,17 @@
+node_modules/
+dist/
+data/
+.env*
+*.sqlite*
+*.pem
+*.key
+*.orig
+*.rej
+.DS_Store
+residents.json
+address.json
+pictures/
+
+# Your own town: your friends, their photos and everything it saves. Keep these private.
+My town/*
+!My town/*.example.json

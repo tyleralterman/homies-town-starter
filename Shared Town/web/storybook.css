@@ -1,0 +1,162 @@
+/* One quiet look for every page: fewer boxes, one kind of button, room to read.
+   Loaded last. A page is a sheet of lines, not a pile of cards. Badges are for
+   exceptions, such as an interest you share. */
+:root{--leaf-deep:#0c4a41;--rule:#dcdcc9}
+
+/* Lettering: Georgia at its own spacing. Headings inside a page stay small. */
+h1,h2,h3,.big{letter-spacing:-.012em}
+h1{font-size:clamp(32px,3.6vw,42px)}h2{font-size:23px}h3{font-size:19px}
+.passionGrid~*,.panel h1{letter-spacing:-.018em}
+
+/* Buttons are little wooden signs. Ghost buttons are words. */
+button,.btn{border-radius:11px}
+.primary{background:var(--leaf);box-shadow:inset 0 -3px var(--leaf-deep)}
+.gold{box-shadow:inset 0 -3px #e2b254}
+button:active,.btn:active{transform:translateY(1px) scale(.98)}
+.ghost{border-color:transparent;color:var(--leaf);padding-inline:10px}
+.ghost:hover{background:#e6ede3;filter:none}
+.wrap .row:first-child>.ghost:first-child,.wrap>.between:first-child>.ghost:first-child{margin-left:-10px}
+.login .panel form>.ghost,.login .panel>.ghost{border-color:var(--line)}
+.close,.close:hover{background:none;font-size:26px;font-weight:400;filter:none}.close:hover{color:var(--leaf)}
+.chip,.passion,.selectedPassion,.specifics .chip{border-radius:11px}
+.previews{border-radius:14px}.previews button{border-radius:10px}
+.tally{border-radius:9px}.passion[aria-pressed=true]{box-shadow:none}
+
+/* Paper */
+.panel,dialog{border-radius:18px;border-color:transparent}
+dialog::backdrop{backdrop-filter:none;background:#0a2028b8}
+.tile,.hero,.meetCard,.homeEdit{border-radius:16px}
+input:not([type=checkbox]),textarea,select,.seekingChoices .check,.textOffer{border-radius:10px}
+#notice{border-radius:12px}
+#village .nearby .ghost{color:#ffe1a7}#village .nearby .ghost:hover{background:#ffffff1f}
+.lookBar .primary,header .primary{box-shadow:none}
+
+/* A sheet of lines */
+.sheet{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:2px 22px;min-width:0}
+.sheet>*+*{border-top:1px solid var(--rule)}
+.line{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:17px 0;overflow-wrap:anywhere}
+.line h2{font-size:17px;line-height:1.35;letter-spacing:0}
+.line.wide{display:block;padding-block:9px}
+.line .lineBody>.row{gap:4px 14px}
+.lineEdit{min-height:0;padding:0;background:none;border:0;color:var(--leaf);transform:none!important}
+.lineEdit::after{content:"";position:absolute;inset:0 -14px;border-radius:12px}
+.lineEdit:hover,.lineEdit:focus-visible{filter:none;outline:none}
+.lineEdit:hover::after{background:#13665a12}
+.lineEdit:focus-visible::after{outline:3px solid #d88145;outline-offset:-3px}
+.line .lineBody :is(a,button,summary){position:relative;z-index:1}
+.line .btn{background:none;padding:0;min-height:32px;color:var(--leaf);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.line .person{padding:4px 0;border-color:transparent;border-radius:10px;background:none}.line:has(.lineBody img),.line:has(.wish){align-items:start}
+.line .wish{background:none;padding:0;align-items:flex-start}.line .wish .htSky{width:54px}
+.line .big{font-size:19px}
+.line .passionSummary{font-size:16px}
+
+/* The top of a profile is a picture-book page: the scene runs to its edges. */
+.hero.homieHero{padding:0;overflow:hidden;gap:0;grid-template-columns:minmax(0,46%) minmax(0,1fr);align-items:stretch}
+.homieHero .homieScene{border:0;border-radius:0}
+.homieHero>.stack:first-child{gap:0}
+.homieHero>.stack:last-child{padding:26px 28px;justify-content:center}
+.homieHero .homeActions{padding:14px 18px 0;gap:8px;flex-wrap:nowrap}
+.homieHero .homeActions button,.homieHero .homeActions .ghost,.hero.night .homeActions .ghost{background:#fffdf5d9;color:#16443f;padding-inline:8px;border:0}
+.homieHero .homeActions button:hover{background:#fffdf5}
+.homieHero .tile{background:#fffdf5d9;border:0;padding:14px 16px;border-radius:12px;color:var(--ink)}
+.deeds{display:flex;flex-direction:column;gap:6px}.deeds>.row:last-child{margin-left:-10px;gap:0 6px}
+.htShared>b{text-transform:none;letter-spacing:0;font-size:14px}
+
+/* Ways to reach a friend share one row, with room for a thumb on the smallest phone */
+.reach{gap:8px}.reach>button{min-height:46px}.reach>*{white-space:nowrap}
+@media(max-width:600px){.reach:has(>button:nth-child(3)):not(:has(>:nth-child(4))){flex-wrap:nowrap}.reach:not(:has(>:nth-child(4)))>button{flex:auto;padding-inline:8px}}
+
+/* Letters: who, what, and their words, all one target */
+.letter{padding:14px 0 16px}
+.letterWho{width:100%;justify-content:flex-start;align-items:flex-start;gap:13px;text-align:left;background:none;padding:0;font-size:16px;font-weight:400;line-height:1.4;min-width:0}
+.letterWho b,.letterWho .words{display:block;overflow-wrap:anywhere}.letterWho .words{margin-top:5px}.letterWho .words:empty{display:none}
+.letterWho:hover{transform:none;filter:none}.letterWho:hover b{color:var(--leaf)}
+.letter>.person{border:0;background:none;padding:10px 0 0 60px;border-radius:0}.letter>.person .face{width:34px;height:34px}
+.letter>.row{margin:8px 0 0 60px;gap:8px}
+.letter .row button{min-height:40px}
+.letters .primary:not([data-act=wassup]){background:#e6ede3;color:var(--ink);box-shadow:none}
+
+/* Homies: an album of pictures with captions, not boxes */
+.homieCards{gap:26px 18px}.homieCard{min-width:0}
+.homieCard,.homieCard:hover{border:0;background:none;box-shadow:none;border-radius:14px;overflow:visible}
+.homieCard .homieScene{border-radius:14px}
+.homieText{padding:10px 2px 0;gap:3px}
+.homieText b{letter-spacing:0;font-size:18px}
+.likes{display:block;margin:2px 0 0;font-size:14px;line-height:1.7;color:var(--soft)}
+.likes .tag{background:#ffe3a3;color:#4b3a12;border-radius:7px;padding:2px 8px;margin-right:8px;font-weight:600;font-size:13px;line-height:1.3;vertical-align:1px}
+.homieFilters label{position:relative}.homieFilters select{margin-top:0}
+.meetCard{border-color:var(--rule)}.meetWho b{letter-spacing:0}.meetCard li:first-child{font-weight:400}
+
+/* Lists of people and places */
+.grid:has(>.person){gap:2px 14px}
+.grid>.person,dialog .person{border-color:transparent;background:none;padding:9px 8px;border-radius:12px}
+.grid>.person:hover,dialog .person:hover{background:#e6ede3;box-shadow:none;filter:none;transform:none}
+
+/* The Tea */
+.teaList{display:grid;margin-top:-4px}
+.teaLine{align-items:center;border:solid var(--rule);border-width:0 0 1px;padding:11px 0;border-radius:0;font-size:16px;line-height:1.35}
+.teaLine:last-child{border-bottom:0}
+.teaLine:hover{transform:none;filter:none;color:var(--leaf)}
+.teaLine .face{width:40px;height:40px}.teaLine>span:first-child:not(.face){width:40px;text-align:center;font-size:24px}
+.teaLine::after{content:"";flex:none;border:solid transparent;border-width:6px 0 6px 9px;border-left-color:#4f7f72;margin-right:4px}
+.teaLine:hover::after{border-left-color:var(--leaf)}
+.htMoment{position:relative;border-color:var(--rule)}.htMoment>.ghost::after{content:"";position:absolute;inset:0}
+
+.shop .htTools label,.htTools label{border-radius:12px}
+.shop .make{background:none;color:var(--leaf);box-shadow:none}
+.meetPlay button{border-radius:11px}.meetBio .expandProfile{border-radius:11px;background:none;padding-inline:0}
+
+@media(max-width:600px){
+ h1{font-size:31px}
+ .sheet{padding:2px 16px}
+ .line{grid-template-columns:minmax(0,1fr) auto;padding:14px 0}
+ .line .lineBody{grid-column:1/-1;grid-row:2}.line .lineBody:empty{display:none}
+ .hero.homieHero{grid-template-columns:minmax(0,1fr)}
+ .homieHero>.stack:last-child{padding:18px 18px 20px}
+ .homieHero .homieScene{aspect-ratio:1.12}
+ .letter>.person,.letter>.row{margin-left:0;padding-left:60px}
+ .homieCards{gap:22px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}.homieText b{font-size:17px}
+}
+
+/* The card on the map */
+#card .htActions button,#card:has(.htActions) #viewProfile{border-radius:10px}
+
+/* Dialog tops: title and close on one line */
+dialog .between:has(>.close){align-items:center}dialog .between>.close{margin:-8px -10px -8px 0}
+.panel:has(.passions) form>.primary,form:has(.profileFields)>.primary{box-shadow:inset 0 -3px var(--leaf-deep),0 0 0 8px var(--paper)}
+.grid:has(>.person){margin-inline:-8px}
+.line.wide summary{display:flex;justify-content:space-between;align-items:baseline;padding-inline:0;font:700 17px/1.35 Georgia,serif}.line.wide summary::-webkit-details-marker{display:none}.line.wide summary::after{content:"Show";font:650 14px/1.35 system-ui,sans-serif;color:var(--leaf)}.line.wide details[open]>summary::after{content:"Hide"}
+.homieHero:has(.primary)+.deeds .primary{background:#e6ede3;color:var(--ink);box-shadow:none}
+@media(max-width:600px){.deeds .ghost{padding-inline:5px;font-size:14px;white-space:nowrap}.deeds>.row:last-child{margin-left:-5px;gap:0;flex-wrap:nowrap;justify-content:space-between}}
+.hero.homieHero>.stack:last-child{min-width:0}
+.homieHero>.stack:first-child{padding-bottom:14px}
+.homieHero>.stack:first-child:has(>.homieScene:only-child){padding-bottom:0}
+
+/* Interests read as words; on a homie's page on a phone they keep their pictures */
+.phoneOnly,.tagIcon{display:none}.tagIcon{font-style:normal}
+.dots>span+span::before{content:"· "}
+@media(min-width:601px){.plainFace>.face{display:none}}
+
+/* A homie's page on a phone: a framed picture and a card for each thing */
+@media(max-width:600px){
+ .homiePage .phoneOnly{display:block}
+ .homiePage .hero.homieHero{padding:12px;gap:14px;border-radius:18px}
+ .homiePage .homieHero .homieScene{border:4px solid #fff9df;border-radius:18px;aspect-ratio:1}
+ .homiePage .homieHero>.stack:first-child{gap:10px;padding:0}
+ .homiePage .homieHero>.stack:last-child{padding:0 2px 6px}
+ .homiePage .homieHero .homeActions{padding:0}
+ .homiePage .sheet{display:contents}
+ .homiePage .sheet>.line,.homiePage .deeds{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:16px;gap:10px}
+ .homiePage .sheet>.line{display:flex;flex-direction:column;align-items:stretch}
+ .homiePage .sheet>.line.wide{display:block}
+ .homiePage .line h2,.homiePage .deeds h2{font-size:23px;line-height:1.25}
+ .homiePage .deeds{order:1}.homiePage .sheet>.late{order:2}
+ .homiePage .deeds{flex-flow:row wrap;gap:8px}.homiePage .deeds h2{width:100%}.homiePage .deeds>.row{display:contents}
+ .homiePage .deeds button,.homiePage .deeds .ghost{padding-inline:14px;font-size:15px}.homiePage .deeds .ghost{background:#e6ede3;color:var(--ink)}
+ .homiePage .dots{display:flex;flex-wrap:wrap;gap:8px}.homiePage .dots>span+span::before{content:none}
+ .homiePage .dots>span{background:#e8eee1;color:#285e50;border-radius:22px;padding:5px 11px;font-size:14px}
+ .homiePage .tagIcon{display:inline}
+}
+.thread small{display:block;font-size:13px;color:inherit;opacity:.9;margin-bottom:2px}.thread small:last-child{font-size:inherit;opacity:1;margin:0}
+.nameBox{container-type:inline-size}
+.nameBox h1{font-size:clamp(17px,calc(100cqi/(var(--letters,1)*.66)),min(42px,max(31px,3.6vw)))}

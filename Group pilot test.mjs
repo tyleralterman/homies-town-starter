@@ -1,0 +1,96 @@
+import {scenery} from './Group scenery.mjs'
+import {createTown} from './Shared Town/server.mjs'
+import {groupBook,controlPanel} from './Group pilot.mjs'
+import {chromium} from './Shared Town/node_modules/playwright/index.mjs'
+import {once} from 'node:events'
+import assert from 'node:assert/strict'
+const origin='https://trial.invalid',queue=[],guestMail=groupBook(origin,async(...args)=>queue.push(args))
+const record={id:'opaque-reference',name:'Fictional Raven',tags:['Music'],style:{look:9,locks:'#232323'},privateNote:'DO NOT SHOW'}
+guestMail.scenery=scenery(guestMail,[record,...Array.from({length:164},(_,i)=>({...record,name:'hidden '+i,id:'test-'+i}))])
+const server=createTown({origin,invites:guestMail.invites,guestMail}),host=controlPanel(async send=>{assert(send);return guestMail},()=>[record],async()=>async()=>{})
+for(const x of [server,host]){x.listen(0,'127.0.0.1');await once(x,'listening')}
+const url='http://127.0.0.1:'+server.address().port
+const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+ const admin=await browser.newPage()
+ await admin.goto('http://127.0.0.1:'+host.address().port)
+ await admin.getByLabel('Gmail address').fill('host@example.invalid')
+ await admin.getByLabel('Google app password').fill('placeholder')
+ await admin.getByText('Connect Gmail and start').click()
+ assert.equal(await admin.getByLabel('Group link').inputValue(),guestMail.link)
+ await admin.getByLabel('Resident').fill(record.name+' · 1')
+ await admin.getByLabel('Friend’s email').fill('raven@example.invalid')
+ await admin.getByText('Save match without sending mail').click()
+ await admin.getByText(/Fictional Raven — raven/).waitFor({timeout:3000})
+ assert.equal(queue.length,0)
+ const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+ phone.setDefaultTimeout(5000)
+ await phone.route('**/*',async route=>{
+  const req=route.request(),u=new URL(req.url())
+  if(u.origin!==origin)return route.abort()
+  const response=await fetch(url+u.pathname,{method:req.method(),headers:{origin,cookie:(await req.allHeaders()).cookie||'','content-type':'application/json'},body:req.postDataBuffer()||undefined})
+  const headers=Object.fromEntries(response.headers)
+  for(const k of ['connection','keep-alive','transfer-encoding'])delete headers[k]
+  await route.fulfill({status:response.status,headers,body:Buffer.from(await response.arrayBuffer())})
+ })
+ const link=guestMail.link,invite=link.split('/').pop()
+ await phone.goto(link)
+ await phone.getByLabel('Your email').fill('raven@example.invalid')
+ await phone.getByText('Email me a code').tap()
+ const latest=()=>queue.at(-1)[2].match(/[0-9]{6}/)[0]
+ await phone.getByLabel('Email code').waitFor()
+ const original=latest()
+ await phone.getByLabel('Email code').fill(original)
+ assert.equal(await phone.getByLabel('Display name').inputValue(),record.name)
+ const state=()=>phone.evaluate(async()=>await (await fetch('/api')).json())
+ const first=await state()
+ assert.equal(first.welcome.style.locks,'#232323')
+ assert(!/opaque-reference|DO NOT SHOW|example.invalid/.test(JSON.stringify(first)))
+ assert(await phone.getByLabel(/Notify me about/).isChecked())
+ await phone.getByText('Continue',{exact:true}).tap()
+ await phone.getByText('Continue',{exact:true}).tap()
+ await phone.getByText('Finish',{exact:true}).tap()
+ await phone.locator('#top').waitFor()
+ const snap=await state()
+ assert.equal(snap.locals.length,164)
+ assert.deepEqual([...new Set(snap.locals.flatMap(Object.keys))].sort(),['behaviors','bio','communities','from','house','id','know','local','name','offers','orgs','places','plot','projects','qualities','spirit','style','tags','web','work'])
+ assert(snap.locals.some(p=>p.name==='hidden 0'))
+ assert(!/DO NOT SHOW|test-0|opaque-reference|example.invalid/.test(JSON.stringify(snap)))
+ await phone.waitForFunction(()=>document.querySelector('#live').contentWindow.gameReady,null,{timeout:15000})
+ assert(await phone.locator('#village').isVisible())
+ assert.equal(await phone.frameLocator('#live').locator('#find option:not([value^=robot])').count(),166)
+ await phone.goto(origin+'/#unexpected')
+ await phone.locator('#village').waitFor()
+ assert(snap.prefs.chat&&snap.people[0].tags.includes('Music')&&snap.people[0].style.locks==='#232323')
+ const post=async(body,cookie='')=>fetch(url+'/api',{headers:{origin,'content-type':'application/json',cookie},body:JSON.stringify(body),method:'POST'})
+ const firstEmail='raven@example.invalid',second='blue@example.invalid'
+ const join=(email,code)=>post({op:'join',invite,email,code})
+ const ask=email=>post({op:'mailCode',invite,email})
+ assert.equal((await join(firstEmail,original)).status,403)
+ assert.equal((await post({op:'mailCode',invite:'no',email:second})).status,403)
+ assert.equal((await ask(second)).status,200)
+ assert.equal((await join(second,'000000')).status,403)
+ const joined=await join(second,latest())
+ const other=await joined.json()
+ assert(other.me&&other.me!==first.me&&!other.welcome)
+ const cookie=joined.headers.get('set-cookie').split(';')[0]
+ await post({op:'profile',profile:{name:'Blue'}},cookie)
+ await post({op:'wassup',to:first.me,body:'Secret content'},cookie)
+ assert.equal(queue.length,3);assert.equal(queue[2][0],'raven@example.invalid')
+ assert(!queue[2][2].includes('Secret content'))
+ await phone.evaluate(async()=>fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'prefs',prefs:{}})}))
+ assert(!(await state()).prefs.chat)
+ await ask(firstEmail)
+ const restored=await (await join(firstEmail,latest())).json()
+ assert.equal(restored.me,first.me);assert(!restored.welcome)
+ assert(!JSON.stringify(restored).includes('example.invalid'))
+ const blank=groupBook(origin)
+ const guests=createTown({origin,guestMail:blank,invites:blank.invites})
+ guests.listen(0,'127.0.0.1');await once(guests,'listening')
+ try{
+ const joinGuest=async()=>await (await fetch('http://127.0.0.1:'+guests.address().port+'/api',{headers:{origin,'content-type':'application/json'},method:'POST',body:JSON.stringify({op:'join',invite:blank.link.split('/').pop()})})).json()
+ const a=await joinGuest(),b=await joinGuest()
+ assert(a.me&&b.me&&a.me!==b.me&&!a.emailPilot)
+ }finally{guests.close()}
+ console.log('One link, separate guests, mobile code, matched draft, alert, private address, invalid/replayed code and return passed')
+}finally{await browser.close();host.close();server.close()}

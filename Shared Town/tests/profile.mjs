@@ -1,0 +1,93 @@
+// Editing links and interests from one place, and seeing photo, avatar and house together.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {once} from 'node:events'
+import {chromium} from 'playwright'
+import {createTown} from '../server.mjs'
+const port=4237,origin='http://127.0.0.1:'+port
+const btn=(p,name)=>p.getByRole('button',{name,exact:true})
+const state=async p=>(await p.request.get(origin+'/api')).json()
+const drawn=p=>p.waitForFunction(()=>document.querySelectorAll('.homieHero .homieScene img').length===2,null,{timeout:90000})
+const shot=async(p,name,full=true)=>{if(!process.env.SHOTS)return;await p.waitForTimeout(500);await p.screenshot({path:process.env.SHOTS+'/'+name+'.png',fullPage:full})}
+for(const mobile of [true,false])test('Profile on '+(mobile?'a phone':'a computer'),async t=>{
+ const server=createTown({demo:true,port})
+ server.listen(port,'127.0.0.1');await once(server,'listening')
+ t.after(()=>server.close())
+ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL,args:['--enable-unsafe-swiftshader']})
+ const errors=[]
+ t.after(()=>browser.close())
+ const open=async()=>{const p=await browser.newPage(mobile?{viewport:{width:390,height:844},isMobile:true,hasTouch:true}:{viewport:{width:1366,height:820}});p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(20000);return p}
+ const kind=mobile?'phone':'desktop',a=await open(),b=await open()
+ await a.request.post(origin+'/api',{data:{op:'login',phone:'+12025550101',code:'123456'},headers:{Origin:origin}})
+ const me=(await state(a)).me
+ const before=(await state(a)).people.find(p=>p.id===me)
+ // Opened directly, without visiting the map first.
+ await a.goto(origin+'/#person/'+me)
+ await drawn(a);await shot(a,kind+'-empty')
+ await btn(a,'Edit profile').click()
+ const panel=a.locator('#panel')
+ await panel.getByLabel('About you').fill('I draw small teahouses.')
+ await btn(a,'Close').click()
+ await btn(a,'Keep editing').click()
+ // Saving without opening Interests leaves them exactly as they were.
+ await btn(a,'Save changes').click()
+ await a.getByText('I draw small teahouses.').first().waitFor()
+ let now=(await state(a)).people.find(p=>p.id===me)
+ assert.deepEqual([now.tags,now.passions],[before.tags,before.passions])
+ await btn(a,'Edit profile').click()
+ await panel.locator('[data-fold=tags] summary').click()
+ await panel.locator('.passion[aria-label=Books]').click()
+ await btn(a,'Done').click()
+ await panel.locator('[data-fold=links] summary').click()
+ await panel.getByLabel('Link name').fill('My <b>site</b>')
+ await panel.getByLabel('Web address').fill('javascript:alert(1)')
+ await btn(a,'Save changes').click()
+ await panel.getByText(/doesn’t look like a web address/).waitFor()
+ await panel.getByLabel('Web address').fill('example.com/tea')
+ await shot(a,kind+'-editor',false)
+ await btn(a,'Save changes').click()
+ await panel.waitFor({state:'hidden'})
+ now=(await state(a)).people.find(p=>p.id===me)
+ assert.deepEqual(now.links,[{url:'https://example.com/tea',label:'My <b>site</b>',where:'Both'}])
+ assert(now.passions.some(p=>p.name==='Books')&&now.dream===before.dream&&now.house===before.house)
+ await drawn(a)
+ // A photo sits beside the avatar and house, and can be taken away again.
+ const image=await a.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=90;const g=c.getContext('2d');g.fillStyle='#284c71';g.fillRect(0,0,90,90);g.fillStyle='#ffc04a';g.arc(45,40,26,0,7);g.fill();return c.toDataURL().split(',')[1]})
+ await btn(a,'Edit profile').click()
+ await a.locator('#image').setInputFiles({name:'me.png',mimeType:'image/png',buffer:Buffer.from(image,'base64')})
+ await a.locator('#portrait img').waitFor()
+ await btn(a,'Save changes').click();await panel.waitFor({state:'hidden'})
+ await a.locator('.homieHero .row>img.face[src^="/photo/"]').waitFor();await drawn(a)
+ await shot(a,kind+'-photo')
+ await btn(a,'Edit profile').click();await btn(a,'Remove photo').click();await btn(a,'Save changes').click();await panel.waitFor({state:'hidden'})
+ assert.equal((await state(a)).people.find(p=>p.id===me).photo,'')
+ // A new house shows on the profile straight away.
+ const house=()=>a.locator('.homieHero .house').getAttribute('src'),old=await house()
+ await btn(a,'Edit house').click()
+ await panel.getByText('Colours',{exact:true}).click()
+ await panel.locator('[name=paint]').fill('#3363a8')
+ await btn(a,'Save changes').click()
+ await panel.waitFor({state:'hidden'})
+ await drawn(a);assert((await house())!==old,'the new house shows')
+ const pixels=await a.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=60;c.getContext('2d').drawImage(document.querySelector('.homieHero .body'),0,0,60,60);return c.getContext('2d').getImageData(0,0,60,60).data.filter((v,i)=>i%4===3&&v>100).length})
+ assert(pixels>300,'avatar is drawn')
+ await shot(a,kind+'-mine')
+ await b.request.post(origin+'/api',{data:{op:'login',phone:'+12025550102',code:'123456'},headers:{Origin:origin}})
+ await b.goto(origin+'/#person/'+me)
+ await drawn(b)
+ const link=b.locator('a.btn',{hasText:'My <b>site</b>'})
+ assert.match(await link.getAttribute('rel'),/noopener noreferrer nofollow/)
+ assert.equal(await btn(b,'Edit profile').count(),0)
+ assert.equal(await btn(b,'Edit links').count(),0)
+ await shot(b,kind+'-visitor')
+ // The map still opens properly afterwards, and people there open the same profile.
+ await btn(b,'Town').click()
+ await b.waitForFunction(()=>document.querySelector('#live').contentWindow.gameReady,null,{timeout:90000})
+ assert(await b.evaluate(()=>{const r=document.querySelector('#live').getBoundingClientRect();return r.left>=0&&r.width<=innerWidth&&r.width>300}))
+ await shot(b,kind+'-town',false)
+ await b.evaluate(id=>document.querySelector('#live').contentWindow.onViewProfile(id),me)
+ for(const part of ['body','house'])await b.waitForFunction(k=>document.querySelector('.homieHero .homieScene .'+k)?.naturalWidth>0,part)
+ await btn(b,'← Back to the map').waitFor()
+ for(const p of [a,b])assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no sideways scroll')
+ assert.deepEqual(errors,[])
+})

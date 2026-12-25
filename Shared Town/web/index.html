@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d31">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Homies Town">
+<title>Homies Town</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="description" content="A little 3D town where our friends live. Find your character, decorate your house and say hi.">
+<!-- The card chats show for the group link. No friends in it, and no og:url: some
+     chats open that address instead of the link itself, which would drop the invitation. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homies Town">
+<meta property="og:title" content="Come live in Homies Town">
+<meta property="og:description" content="A little 3D town where our friends live. Find your character, decorate your house and say hi.">
+<meta property="og:image" content="https://your-town.example/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A tiny painted town by the water at dusk">
+<meta name="twitter:card" content="summary_large_image">
+<link href="/theme.css" rel="stylesheet"><link href="/first-visit.css" rel="stylesheet">
+<script type="application/json" id="passion-menu">
+[
+ ["Dance", "💃", "Butoh|5Rhythms|Contact improv|Tango|Gaga|Ecstatic dance|Salsa|Street dance", "West Coast swing"],
+ ["Spirituality", "🕯️", "Meditation|Buddhism|Vajrayana|Christian mysticism|Breathwork|Energy work|Ritual|Magic|Shamanic clowning|Sacred sexuality", "Zen retreats"],
+ ["Theater", "🎭", "Immersive theater|Acting|Directing|Clowning|Puppetry|Improv|Performance art|Playwriting", "Mask work"],
+ ["Music", "🎵", "Singing|Songwriting|AI music generation|Choir|Guitar|Piano|Music production|DJing|Live music|Drums", "Folk harmonies"],
+ ["Writing", "✍️", "Fiction|Poetry|Essays|Science fiction|Memoir|Screenwriting|Publishing|Novel writing|Short stories", "Flash fiction"],
+ ["Art", "🎨", "Painting|Drawing|Photography|Illustration|Sculpture|Animation|Crafts|Ceramics", "Printmaking"],
+ ["Film", "🎬", "Filmmaking|Documentaries|Animation|Directing films|Cinematography|Film editing|Movie nights|Film criticism", "Silent cinema"],
+ ["Books", "📚", "Novels|Science fiction|Fantasy|Poetry|Nonfiction|Book clubs|Literary criticism", "Dostoevsky"],
+ ["Games", "🎲", "Magic: The Gathering|Board games|Game design|Roleplaying games|Video games|Chess|AI-assisted game development", "Cooperative games"],
+ ["Community", "🏡", "Hosting|Community building|Community design|Co-living|Intentional communities|Salons|Festivals", "Supper clubs"],
+ ["Teaching", "🧑‍🏫", "Workshops|Mentoring|Facilitation|Curriculum design|Alternative education|Tutoring|HollyhockU", "Socratic seminars"],
+ ["Psychology", "🧠", "Consciousness|Therapy|Coaching|Cognitive science|Dreams|Psychoanalysis|Somatics", "Jungian psychology"],
+ ["Philosophy", "💭", "Ethics|Philosophy of mind|Metaphysics|Epistemology|Political philosophy|Philosophy of science", "Stoicism"],
+ ["Science", "🔬", "Research|Neuroscience|Physics|Biology|Anthropology|Astronomy|Experiments", "Marine ecology"],
+ ["Tech", "💻", "AI|Programming|Engineering|Robotics|Hardware|Open source|Creative coding|Climate tech", "Generative art"],
+ ["Startups", "🚀", "Company building|Founding|Product management|Investing|Accelerators|Social entrepreneurship|Bootstrapping", "Cooperatives"],
+ ["Design", "📐", "Architecture|Urban design|Graphic design|Fashion|Product design|Interior design|Lighting design", "Art Nouveau"],
+ ["Outdoors", "🌲", "Hiking|Camping|Gardening|Walking|Birding|Foraging|Climbing|Conservation", "Wild swimming"],
+ ["Sports", "🚣", "Rowing|Running|Cycling|Swimming|Martial arts|Tennis|Horseback riding|Strength training", "Fencing"],
+ ["Food", "🥘", "Cooking|Baking|Tea|Coffee|Fermentation|Dinner parties|Regional cuisines", "Sichuan cooking"],
+ ["Somatics", "🧘", "Yoga|Massage|Somatic movement|Pilates|Reiki / energywork|Fascial release", "Feldenkrais"],
+ ["Climate", "🌎", "Clean energy|Climate tech|Ecology|Sustainable cities|Climate policy|Regenerative agriculture", "Rewilding"]
+]
+</script>
+<script defer src="/gifts.js"></script><script defer src="/season.js"></script><script defer src="/phone.js"></script><script defer src="/meet.js"></script><script defer src="/resident-card.js"></script><script defer src="/phone-in.js"></script><script defer src="/app.js"></script>
+<link rel="stylesheet" href="/social.css"><link rel="stylesheet" href="/meet.css"><link rel="stylesheet" href="/storybook.css"><script src="/social.js"></script></head><body>
+<header id="top" hidden></header>
+<main id="screen" tabindex="-1"><div class="center"><h1>✴ Homies Town</h1></div></main>
+<section id="village" hidden><div id="arrival" hidden></div><iframe title="Interactive Homies Town" id="live"></iframe><div id="scene"></div><div class="nearby stack tight" id="nearby"></div></section>
+<dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<dialog id="discard" role="alertdialog" aria-labelledby="discardTitle" aria-describedby="discardBody">
+  <div class="stack">
+    <h2 id="discardTitle">Discard changes?</h2>
+    <p id="discardBody">What you typed or changed here won’t be saved.</p>
+    <div class="row">
+      <button type="button" id="keepEditing" class="primary" autofocus>Keep editing</button>
+      <button type="button" id="discardChanges" class="warn">Discard changes</button>
+    </div>
+  </div>
+</dialog>
+<canvas hidden id="art" width="400" height="240" aria-label="Your 3D preview"></canvas>
+<div id="notice" role="status"></div>
+</body></html>

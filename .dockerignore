@@ -1,0 +1,10 @@
+.git
+.github
+**/node_modules
+**/dist
+**/.DS_Store
+**/.env*
+My town/data
+docs
+Shared Town/tests
+*.sqlite*

@@ -1,0 +1,24 @@
+[
+ {
+  "name": "Juno Example",
+  "interests": ["Ceramics", "Tea", "Dance"],
+  "work": ["Potter"],
+  "offers": ["Pottery lessons"],
+  "communities": ["Tuesday Supper Club"],
+  "bio": "Throws a new mug every morning and gives most of them away.",
+  "know": "We met in a pottery class.",
+  "look": {"hair": "curls", "hairColor": "#442636", "skin": "#713c30", "shirt": "#267874", "glasses": true},
+  "house": {"name": "The Kiln", "shape": "greenhouse", "walls": "#f3dfb4", "roof": "#20746a", "grounds": "roses"}
+ },
+ {
+  "name": "Theo Example",
+  "interests": ["Chess", "Cooking", "Tea"],
+  "work": ["Chef"],
+  "bio": "Runs a soup night whenever it rains."
+ },
+ {
+  "name": "Little Fern Example",
+  "child": true,
+  "interests": ["Drawing"]
+ }
+]

@@ -1,0 +1,16 @@
+{
+ "name": "homies-town",
+ "private": true,
+ "license": "MIT",
+ "type": "module",
+ "engines": {"node": ">=24"},
+ "scripts": {
+  "setup": "npm ci --ignore-scripts --prefix \"Shared Town\"",
+  "build": "npm run build --prefix \"Shared Town\"",
+  "start": "npm run build && node \"Open my town.mjs\"",
+  "live": "npm run build && node \"Open my town.mjs\" --live",
+  "sample": "npm run build && node \"Sample town.mjs\"",
+  "test": "npm test --prefix \"Shared Town\" && node \"Sample town test.mjs\" && node \"My town test.mjs\" && node \"Town archive test.mjs\" && node \"Claim race test.mjs\" && node \"Stay signed in test.mjs\"",
+  "test:browser": "npm run test:e2e --prefix \"Shared Town\" && cd \"Shared Town\" && node \"../Claim test.mjs\" && node \"../Group pilot test.mjs\" && node \"../Sign in again test.mjs\" && node \"../Private until sign in test.mjs\" && node \"../Look around test.mjs\" && node \"../Meet people test.mjs\" && node \"../Homes test.mjs\" && node \"../Gift shelf test.mjs\" && node \"../Security test.mjs\""
+ }
+}

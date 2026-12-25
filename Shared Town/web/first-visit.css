@@ -1,0 +1,55 @@
+/* First visit */
+.easel{position:fixed;left:-900px;top:0;width:260px;height:260px;pointer-events:none}.easel #art{height:260px}
+.sketch{width:72px;height:62px;flex:none;border-radius:14px;background:#cde1d6;overflow:hidden;display:block}.sketch img{width:100%;height:100%;object-fit:cover;display:block}
+.match{padding:7px 14px 7px 7px;font-size:16px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}.match .sketch{width:58px;height:58px;border-radius:12px}
+#claimList .match small{display:inline;margin:0}
+.avatarControls>details>.section:has(.designer){grid-template-columns:minmax(0,1fr)}
+.login .between>button:only-child{margin-inline:auto}
+#village{position:relative}
+#arrival.movingIn{position:absolute;inset:0;z-index:2;color:#fff4d6;text-align:center;background:linear-gradient(#0d2737b0,#0d2737b0),url('/small-bg2.webp') center/cover}
+html[data-welcome=holiday] #arrival.movingIn{background-image:linear-gradient(#0d2737a0,#0d2737a0),url('/welcome-holiday.webp')}
+#arrival.movingIn .center{height:100%;min-height:380px;max-height:78dvh}
+#arrival.welcome{position:fixed;z-index:3;left:10px;right:10px;margin:auto;bottom:24px;max-width:460px;animation:rise .4s both}
+#arrival .tile{box-shadow:0 14px 44px #051d2866}
+#arrival .row button{flex:auto}
+@media(min-width:841px){#arrival.welcome{left:auto;right:max(24px,calc(50% - 75dvh + 174px));bottom:84px;width:360px}}
+@media(max-width:840px){#arrival.welcome{bottom:calc(74px + env(safe-area-inset-bottom))}#arrival .tile{padding:13px 14px}#arrival .row{gap:6px}#arrival .row button{padding:8px 10px}}
+@media(max-width:760px){
+ .panel:has(.passions) form>.primary{position:sticky;bottom:10px;z-index:1;box-shadow:0 0 0 8px var(--paper)}
+ .panel:has(.avatarControls) form>.primary{grid-column:2;margin:0}
+ .panel:has(.avatarControls) form{grid-template-columns:auto 1fr}
+ .panel:has(.avatarControls) form>.previews{grid-column:1/-1}
+ .panel:has(.avatarControls) form>.between{grid-column:1;grid-row:4}
+ .panel:has(.avatarControls) form>.primary{grid-row:4}
+ .panel:has(.avatarControls) form>.studio #art{height:clamp(130px,31dvh,300px)}
+ .panel form>.avatarControls{height:clamp(200px,calc(100dvh - 31dvh - 242px),445px)}
+}
+/* On the narrowest phones, or with very large text, Continue gets a row of its own. */
+@media(max-width:350px){
+ .panel:has(.avatarControls) form>.between{grid-column:1/-1;grid-row:5}
+ .panel:has(.avatarControls) form>.primary{grid-column:1/-1}
+ .panel form>.avatarControls{height:clamp(170px,calc(100dvh - 31dvh - 296px),445px)}
+}
+.login form>.error:empty{display:none}
+.claimPick img{width:58px;height:58px}
+@media(max-width:760px){
+ .login:has(#claimList .match) [data-act=startFresh]{position:sticky;bottom:10px;z-index:1;background:var(--paper);box-shadow:0 4px 0 8px var(--paper)}
+ #claimList .match{padding-block:5px}.claimPick img,.match .sketch{width:50px;height:50px}
+ .login .passions{gap:6px}.login .passion{min-height:38px;padding:5px 11px}
+ #scene .between:has(>h2){flex-wrap:nowrap;align-items:start}#scene .between:has(>h2)>button{flex:none}
+}
+@media(max-width:840px){#live{scroll-margin-bottom:calc(76px + env(safe-area-inset-bottom))}}
+#arrival .loading{width:min(220px,60vw);height:8px;margin:18px auto 0;border-radius:9px;background:#fff4d640;overflow:hidden}#arrival .loading i{display:block;width:40%;height:100%;border-radius:9px;background:#ffd98a;animation:toTown 1.5s ease-in-out infinite alternate}
+@keyframes toTown{to{transform:translateX(150%)}}@keyframes softly{50%{opacity:.4}}
+@media(prefers-reduced-motion:reduce){#arrival .loading i{width:100%;animation:softly 2.4s ease-in-out infinite!important}}
+
+/* Sign-in code screens: where the code went, then the two ways out. */
+.login .sentTo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:-6px}.login .sentTo b{font-size:1.06rem;overflow-wrap:anywhere;min-width:0}.login .sentTo .ghost{flex:none;min-height:44px;margin-right:-10px;text-decoration:underline;text-underline-offset:3px}
+.login .codeWays{flex-wrap:nowrap;gap:4px;margin-inline:-10px}.login .codeWays .ghost{min-height:44px;white-space:nowrap}
+@media(max-width:370px){.login .codeWays{flex-wrap:wrap;justify-content:center}}
+/* A button that is waiting for the town to answer. */
+.login button.waiting{position:relative;color:transparent!important;pointer-events:none}
+.login button.waiting::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;border-radius:50%;border:3px solid #1c6b5e;border-right-color:transparent;animation:waiting .7s linear infinite}
+.login button.primary.waiting::after{border-color:#fff;border-right-color:transparent}
+@keyframes waiting{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.login button.waiting::after{animation-duration:2.4s}}

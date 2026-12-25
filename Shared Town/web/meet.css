@@ -1,0 +1,18 @@
+.meetPeople{min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}
+.meetRow{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}
+.meetCard{position:relative;display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--paper);min-width:0}
+.meetCard:only-child{max-width:430px}
+.meetWho{justify-content:flex-start;gap:12px;padding:0;background:none;border-radius:14px;text-align:left;width:100%;min-width:0}
+.meetWho .grow{overflow-wrap:anywhere;min-width:0}
+.meetWho b{display:block;font:600 19px/1.2 Georgia,serif}
+.meetWho small{font-weight:400}
+.meetCard ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;flex:1;align-content:start;overflow-wrap:anywhere}
+.meetCard li:first-child{font-weight:600}
+.meetCard li+li{color:var(--soft);font-size:14px}
+
+#village .nearby .meetCard{background:#1a3942;color:#fff3da;border-color:#345456;max-width:none}
+#village .nearby .meetWho,#village .nearby .meetCard .ghost,#village .nearby .meetPeople .ghost{color:#fff3da}
+#village .nearby .meetWho{background:none;border:0;padding:0}
+.meetAvatar{object-fit:cover;object-position:50% 8%}
+/* On a phone the cards sit side by side, so the full list stays close. */
+@media(max-width:600px){#screen .meetRow{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 6px}#screen .meetCard{flex:0 0 82%;scroll-snap-align:start}#screen .meetCard:only-child{flex-basis:100%}}
